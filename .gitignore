@@ -1,0 +1,24 @@
+# ── Credentials (NEVER commit these) ─────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── ASP.NET Core / .NET ───────────────────────────────────────────────────────
+frontend/bin/
+frontend/obj/
+frontend/uploads/
+*.user
+*.suo
+.vs/
+
+# ── Go ────────────────────────────────────────────────────────────────────────
+mcp-pipeline/mcp-pipeline
+mcp-database/mcp-database
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+uploads/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+Thumbs.db
+.DS_Store
+.qwen

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Intelligent Pipeline</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IntelligentPipeline.styles.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">
+            📄 Intelligent Pipeline
+        </a>
+        <div class="d-flex gap-2 align-items-center">
+            <span id="nav-pipeline-status" class="badge bg-secondary">Pipeline…</span>
+            <span id="nav-database-status" class="badge bg-secondary">Database…</span>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    @RenderBody()
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/pipeline.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

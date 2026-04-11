@@ -1,0 +1,127 @@
+@{
+    ViewData["Title"] = "Home";
+    bool pipelineOk = ViewBag.PipelineHealthy == true;
+    bool databaseOk = ViewBag.DatabaseHealthy == true;
+}
+
+<div class="row g-4">
+
+  <!-- ── Left column: Upload ──────────────────────────────────────────────── -->
+  <div class="col-lg-5">
+
+    <!-- Server status -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header fw-semibold">MCP Server Status</div>
+      <div class="card-body py-2">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="badge @(pipelineOk ? "bg-success" : "bg-danger")">
+            @(pipelineOk ? "✓" : "✗") Pipeline :8081
+          </span>
+          <span class="badge @(databaseOk ? "bg-success" : "bg-danger")">
+            @(databaseOk ? "✓" : "✗") Database :8082
+          </span>
+        </div>
+        @if (!pipelineOk || !databaseOk)
+        {
+          <small class="text-muted">Start Go servers: <code>go run .</code> in each folder.</small>
+        }
+      </div>
+    </div>
+
+    <!-- Upload form -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header fw-semibold">Upload PDF</div>
+      <div class="card-body">
+        <form id="upload-form">
+          <div class="mb-3">
+            <label class="form-label" for="pdf-file">PDF File</label>
+            <input type="file" class="form-control" id="pdf-file" accept=".pdf" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="doc-name">Document Name <small class="text-muted">(optional)</small></label>
+            <input type="text" class="form-control" id="doc-name" placeholder="e.g. Annual Report 2025" />
+          </div>
+          <button type="submit" class="btn btn-primary w-100" id="upload-btn">
+            Upload &amp; Process
+          </button>
+        </form>
+
+        <!-- Pipeline log -->
+        <div id="pipeline-log" class="mt-3" style="display:none">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <small class="fw-semibold text-muted">Pipeline Log</small>
+            <button class="btn btn-sm btn-outline-secondary py-0" onclick="document.getElementById('pipeline-log').style.display='none'">✕</button>
+          </div>
+          <div id="pipeline-log-body"
+               class="bg-dark text-light rounded p-2"
+               style="font-size:0.78rem;max-height:260px;overflow-y:auto;font-family:monospace;white-space:pre-wrap">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Document list -->
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Ingested Documents</span>
+        <button class="btn btn-sm btn-outline-primary" id="refresh-docs-btn">↻ Refresh</button>
+      </div>
+      <div class="card-body p-0">
+        <div id="doc-list-loading" class="text-center text-muted py-3" style="font-size:0.85rem">Loading…</div>
+        <ul class="list-group list-group-flush" id="doc-list"></ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Right column: Chat ────────────────────────────────────────────────── -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm h-100" style="min-height:500px">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Chat with Documents</span>
+        <div class="d-flex align-items-center gap-2">
+          <label class="form-label mb-0 me-1" style="font-size:0.82rem">Filter doc:</label>
+          <select class="form-select form-select-sm" id="doc-filter" style="max-width:200px">
+            <option value="">All documents</option>
+          </select>
+          <button class="btn btn-sm btn-outline-secondary" id="clear-chat-btn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Chat messages -->
+      <div id="chat-messages"
+           class="card-body d-flex flex-column gap-3 overflow-y-auto"
+           style="height:400px">
+        <div class="text-muted text-center mt-auto mb-auto" id="chat-placeholder">
+          Upload a PDF, then ask questions about it here.
+        </div>
+      </div>
+
+      <!-- Input area -->
+      <div class="card-footer">
+        <form id="query-form" class="d-flex gap-2">
+          <input type="text"
+                 class="form-control"
+                 id="query-input"
+                 placeholder="Ask a question about your documents…"
+                 autocomplete="off" />
+          <button type="submit" class="btn btn-success px-4" id="query-btn">Ask</button>
+        </form>
+        <div id="query-thinking" class="text-muted mt-1" style="font-size:0.78rem;display:none">
+          <span class="spinner-border spinner-border-sm me-1"></span> Searching and generating answer…
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+@section Scripts {
+<script>
+  // Pass server-side health status to JS
+  window.APP = {
+    pipelineOk: @(pipelineOk ? "true" : "false"),
+    databaseOk: @(databaseOk ? "true" : "false")
+  };
+</script>
+}

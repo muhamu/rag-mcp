@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build:*)",
+      "Bash(ls D:/rag-mcp/*.sql D:/rag-mcp/*.yml)",
+      "Bash(\"D:\\\\binary-asp\\\\dotnet-sdk-10.0.100-win-x64\\\\dotnet.exe\" new:*)",
+      "Bash(\"D:\\\\binary-asp\\\\dotnet-sdk-10.0.100-win-x64\\\\dotnet.exe\" add:*)",
+      "Bash(\"D:\\\\binary-asp\\\\dotnet-sdk-10.0.100-win-x64\\\\dotnet.exe\" build:*)",
+      "Bash(grep:*)",
+      "Bash(ls -la /d/rag-mcp/*.py /d/rag-mcp/*.json /d/rag-mcp/*.txt /d/rag-mcp/*.sql /d/rag-mcp/*.yml /d/rag-mcp/*.ps1)",
+      "Bash(awk '{print $NF}')"
+    ]
+  }
+}
